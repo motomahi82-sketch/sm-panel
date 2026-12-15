@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SM PANEL - Social Media Marketing Services">
+  <title>SM PANEL | Social Media Marketing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">SM <span>PANEL</span></a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav id="navigation">
+      <a href="#home">হোম</a>
+      <a href="#services">সার্ভিস</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+      <a href="#support">সাপোর্ট</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-outline" onclick="openModal('login')">লগইন</button>
+      <button class="btn-primary" onclick="openModal('signup')">রেজিস্টার</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tag">WELCOME TO SM PANEL</p>
+        <h1>আপনার সোশ্যাল মিডিয়া<br><span>গ্রোথ শুরু হোক এখানে</span></h1>
+        <p>Facebook, Instagram, TikTok, YouTube ও Telegram-এর বিভিন্ন মার্কেটিং সার্ভিস এক জায়গায়।</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="openModal('signup')">এখনই শুরু করুন</button>
+          <a class="btn-outline" href="#services">সার্ভিস দেখুন</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="glow"></div>
+        <div class="panel-icon">SM</div>
+        <h2>SM PANEL</h2>
+        <p>Social Media Marketing</p>
+        <div class="stats">
+          <div><strong>5+</strong><small>Platforms</small></div>
+          <div><strong>24/7</strong><small>Support</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <p class="tag">OUR PLATFORMS</p>
+      <h2>আমাদের সার্ভিসসমূহ</h2>
+      <p class="section-desc">আপনার প্রয়োজনীয় প্ল্যাটফর্ম বেছে নিন।</p>
+      <div class="service-grid">
+        <div class="service-card"><div class="service-icon">f</div><h3>Facebook</h3><p>Facebook Marketing Services</p></div>
+        <div class="service-card"><div class="service-icon">◎</div><h3>Instagram</h3><p>Instagram Marketing Services</p></div>
+        <div class="service-card"><div class="service-icon">♪</div><h3>TikTok</h3><p>TikTok Marketing Services</p></div>
+        <div class="service-card"><div class="service-icon">▶</div><h3>YouTube</h3><p>YouTube Marketing Services</p></div>
+        <div class="service-card"><div class="service-icon">➤</div><h3>Telegram</h3><p>Telegram Marketing Services</p></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <p class="tag">WHY SM PANEL</p>
+      <h2>সহজ ও সুন্দর মার্কেটিং অভিজ্ঞতা</h2>
+      <div class="features">
+        <div class="feature">🔐 নিরাপদ অ্যাকাউন্ট ব্যবস্থাপনা</div>
+        <div class="feature">💳 ব্যালেন্স ও পেমেন্ট রিকোয়েস্ট</div>
+        <div class="feature">📋 অর্ডার হিস্টোরি</div>
+        <div class="feature">🎧 কাস্টমার সাপোর্ট</div>
+      </div>
+    </section>
+
+    <section class="section support" id="support">
+      <p class="tag">NEED HELP?</p>
+      <h2>আমাদের সাপোর্ট</h2>
+      <p>অ্যাকাউন্ট বা অর্ডার সংক্রান্ত সহায়তার জন্য সাপোর্টে যোগাযোগ করুন।</p>
+      <p>সাপোর্ট যোগাযোগের তথ্য অ্যাডমিন প্যানেল থেকে সেট করা হবে।</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="logo">SM <span>PANEL</span></a>
+    <p>© 2026 SM PANEL. All rights reserved.</p>
+  </footer>
+
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <h2 id="modalTitle">লগইন</h2>
+      <div class="tabs">
+        <button onclick="openModal('login')">লগইন</button>
+        <button onclick="openModal('signup')">রেজিস্টার</button>
+      </div>
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div id="signupFields" hidden>
+          <label>আপনার আসল নাম</label>
+          <input type="text" id="realName" placeholder="Real Name">
+        </div>
+        <label>ইউজারনেম</label>
+        <input type="text" id="username" placeholder="User Name" required>
+        <label>পাসওয়ার্ড</label>
+        <input type="password" id="password" placeholder="Password" required>
+        <button class="btn-primary full" type="submit">চালিয়ে যান</button>
+      </form>
+      <p class="notice" id="authNotice">অ্যাকাউন্ট ব্যবস্থাপনা চালু করতে নিরাপদ সার্ভার সংযোগ প্রয়োজন।</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+                                </html>
