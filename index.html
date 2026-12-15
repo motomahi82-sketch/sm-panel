@@ -3,115 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>SM PANEL - Social Media Marketing</title>
+<meta name="theme-color" content="#287fe0">
+<title>SM PANEL | Social Media Marketing</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#e5f1ff;color:#193653;font-family:Arial,sans-serif}
+body{margin:0;background:#edf4fc;color:#193653;font-family:Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{height:75px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 2px 12px #9db8d455;position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;color:#3280df;font-size:24px;font-weight:900}
-.brand-mark{width:45px;height:45px;background:#3280df;color:white;display:grid;place-items:center;clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
-.menu-btn{border:0;background:white;font-size:28px}
-.layout{max-width:1150px;margin:25px auto;padding:0 15px}
-.sidebar{display:none;background:white;padding:18px;border-radius:16px;margin-bottom:20px}
+header{height:70px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 2px 12px #9db8d455;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;color:#287fe0;font-size:23px;font-weight:900}
+.brand-mark{width:43px;height:43px;background:#287fe0;color:white;display:grid;place-items:center;border-radius:12px}
+.menu-btn{border:0;background:white;font-size:25px;color:#287fe0}
+.layout{max-width:1200px;margin:22px auto;padding:0 14px}
+.sidebar{display:none;background:white;padding:16px;border-radius:15px;margin-bottom:18px}
 .sidebar.open{display:block}
 .nav{display:grid;gap:5px}
 .nav button{border:0;background:white;text-align:left;padding:12px;border-radius:9px;color:#193653}
 .nav button.active,.nav button:hover{background:#e8f3ff;color:#287de0}
-.nav i{width:27px;color:#287de0}
-.balancebar{background:#287fe0;color:white;padding:18px;border-radius:10px;font-size:22px;margin-bottom:18px;display:flex;justify-content:space-between}
-.panel{background:white;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 16px #9db8d455;border:1px solid #d5e6f7}
+.balancebar{background:#287fe0;color:white;padding:17px;border-radius:11px;font-size:20px;margin-bottom:15px;display:flex;justify-content:space-between}
+.panel{background:white;border-radius:15px;padding:21px;margin-bottom:18px;box-shadow:0 4px 16px #9db8d422;border:1px solid #dce8f5}
 .hidden{display:none!important}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stat{background:white;border:1px solid #d7e6f4;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center}
-.stat i{font-size:30px;color:#287fe0}
-.stat strong{display:block;font-size:21px;color:#2874c7;margin-bottom:6px}
-h2{font-size:22px;margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.stat{background:white;border:1px solid #d7e6f4;border-radius:13px;padding:17px;display:flex;gap:12px;align-items:center}
+.stat i{font-size:27px;color:#287fe0}
+.stat strong{display:block;font-size:20px;color:#2874c7;margin-bottom:5px;overflow-wrap:anywhere}
+h2{font-size:21px;margin:0 0 15px}
 h3{margin:5px 0 12px}
 .muted{color:#71859a;line-height:1.6}
-.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 22px}
-.platform{background:#eaf4ff;border:0;border-radius:14px;min-height:78px;color:#287fe0;font-size:26px}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 20px}
+.platform{background:#eaf4ff;border:1px solid #dceafa;border-radius:13px;min-height:78px;color:#287fe0;font-size:25px}
 .platform span{display:block;font-size:11px;margin-top:7px;color:#25415e}
 .platform.selected{background:#287fe0;color:white}
 .platform.selected span{color:white}
-input,select{width:100%;padding:13px;border:0;border-radius:10px;background:#eaf4ff;color:#193653;margin:8px 0 15px;outline:1px solid #d9e8f6}
+input,select{width:100%;padding:13px;border:1px solid #d9e8f6;border-radius:10px;background:#f0f6fd;color:#193653;margin:8px 0 15px;outline:none}
+input:focus,select:focus{border-color:#287fe0}
 label{font-weight:bold;font-size:14px}
-.primary{background:#287fe0;color:white;border:0;padding:13px 20px;border-radius:10px;font-weight:bold}
-.secondary{background:#eaf4ff;color:#287fe0;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
-.description{background:#eaf4ff;padding:17px;border-radius:12px;line-height:1.8;white-space:pre-line;margin:8px 0 15px}
-.service-item{padding:14px;background:#eaf4ff;border-radius:11px;margin:10px 0;cursor:pointer}
-.service-item:hover{outline:2px solid #83b9f4}
-.notice{padding:13px;background:#e8f3ff;border-radius:9px;margin:12px 0;line-height:1.6}
-.msg{padding:12px;border-radius:9px;margin-top:10px;line-height:1.5}
+.primary{background:#287fe0;color:white;border:0;padding:13px 19px;border-radius:10px;font-weight:bold}
+.primary:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#eaf4ff;color:#287fe0;border:0;padding:12px 17px;border-radius:10px;font-weight:bold}
+.description{background:#eaf4ff;padding:15px;border-radius:11px;line-height:1.8;white-space:pre-line;margin:8px 0 15px}
+.service-item{padding:14px;background:#f0f6fd;border:1px solid #e0ebf7;border-radius:11px;margin:10px 0;cursor:pointer;line-height:1.7}
+.service-item:hover{border-color:#83b9f4}
+.notice{padding:13px;background:#e8f3ff;border-radius:9px;margin:12px 0;line-height:1.7}
+.msg{padding:12px;border-radius:9px;margin-top:10px;line-height:1.5;background:#e8f3ff;overflow-wrap:anywhere}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:400px}
-td,th{text-align:left;padding:12px;border-bottom:1px solid #e1eaf3}
-.price-box{background:#e8f3ff;padding:18px;border-radius:12px;margin:15px 0}
+td,th{text-align:left;padding:11px;border-bottom:1px solid #e1eaf3}
+.price-box{background:#e8f3ff;padding:17px;border-radius:12px;margin:15px 0}
 .price-box strong{font-size:25px;color:#2874c7}
 footer{text-align:center;padding:25px;color:#71859a}
 @media(min-width:800px){
-.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}
-.sidebar{display:block;height:max-content;position:sticky;top:95px}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:20px}
+.sidebar{display:block;height:max-content;position:sticky;top:90px}
 .menu-btn{display:none}
 }
 @media(max-width:600px){
-header{padding:0 18px}.brand{font-size:21px}
-.panel{padding:17px}.stats{grid-template-columns:1fr}
-.platforms{gap:8px}.platform{min-height:72px}
+header{padding:0 16px}
+.brand{font-size:20px}
+.panel{padding:16px}
+.stats{grid-template-columns:1fr}
+.platforms{grid-template-columns:repeat(3,1fr);gap:8px}
+.platform{min-height:70px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="brand"><div class="brand-mark">SM</div>SM PANEL</div>
+  <div class="brand"><div class="brand-mark">SM</div> SM PANEL</div>
   <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
 </header>
 
 <div class="layout">
+
 <aside class="sidebar hidden" id="sidebar">
-  <div class="balancebar"><span id="menuBalance">৳0.00</span><i class="fa-solid fa-wallet"></i></div>
+  <div class="balancebar">
+    <span id="menuBalance">৳0.00</span>
+    <i class="fa-solid fa-wallet"></i>
+  </div>
   <nav class="nav">
     <button class="active" onclick="page('dashboard',this)">🏠 Dashboard</button>
     <button onclick="page('neworder',this)">🛒 New Order</button>
     <button onclick="page('funds',this)">💳 Add Funds</button>
     <button onclick="page('services',this)">📦 Services List</button>
-    <button onclick="page('updates',this)">🔔 Service Updates</button>
     <button onclick="page('orders',this)">📋 Orders History</button>
     <button onclick="page('paymentHistory',this)">💰 Payment History</button>
     <button onclick="page('support',this)">🎧 24/7 Support</button>
-    <button onclick="page('api',this)">🔗 API</button>
-    <button onclick="page('affiliate',this)">👥 Affiliates</button>
-    <button onclick="page('refills',this)">🔄 Refill List</button>
-    <button onclick="page('refunds',this)">↩ Refunds</button>
-    <button onclick="page('notifications',this)">🔔 Notifications</button>
     <button onclick="page('account',this)">👤 Account</button>
     <button onclick="logout()">🚪 Logout</button>
   </nav>
 </aside>
 
 <main>
+
 <section id="authPage" class="panel">
   <h2>SM PANEL Login</h2>
   <p class="muted">আপনার অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+
   <div class="stats">
     <form id="loginForm">
       <h3>Login</h3>
-      <label>Email</label><input id="loginEmail" type="email" required placeholder="Email address">
-      <label>Password</label><input id="loginPassword" type="password" required placeholder="Password">
-      <button class="primary">Login</button><div id="loginMsg"></div>
+      <label>Email</label>
+      <input id="loginEmail" type="email" required placeholder="Email address">
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Password">
+
+      <button class="primary" id="loginBtn">Login</button>
+      <div id="loginMsg"></div>
     </form>
+
     <form id="signupForm">
       <h3>Create Account</h3>
-      <label>Username</label><input id="username" required minlength="3" maxlength="30" placeholder="Username">
-      <label>Real Name</label><input id="realname" required placeholder="Your name">
-      <label>Email</label><input id="email" type="email" required placeholder="Email address">
-      <label>Password</label><input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
-      <button class="primary">Register</button><div id="signupMsg"></div>
+
+      <label>Username</label>
+      <input id="username" required minlength="3" maxlength="30" placeholder="Username">
+
+      <label>Real Name</label>
+      <input id="realname" required placeholder="Your name">
+
+      <label>Email</label>
+      <input id="email" type="email" required placeholder="Email address">
+
+      <label>Password</label>
+      <input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
+
+      <button class="primary" id="signupBtn">Register</button>
+      <div id="signupMsg"></div>
     </form>
   </div>
 </section>
@@ -119,16 +141,31 @@ header{padding:0 18px}.brand{font-size:21px}
 <section id="dashboard" class="hidden">
   <div class="panel">
     <h2>Welcome, <span id="welcomeName">User</span>!</h2>
-    <p class="muted">Your SM PANEL Dashboard</p>
+    <p class="muted">আপনার SM PANEL Dashboard-এ স্বাগতম।</p>
   </div>
+
   <div class="stats">
-    <div class="stat"><i class="fa-solid fa-wallet"></i><div><strong id="balance">৳0.00</strong><span>Available Balance</span></div></div>
-    <div class="stat"><i class="fa-solid fa-cart-shopping"></i><div><strong id="orderCount">0</strong><span>Account Orders</span></div></div>
-    <div class="stat"><i class="fa-solid fa-money-bill"></i><div><strong id="usedBalance">৳0.00</strong><span>Used Balance</span></div></div>
-    <div class="stat"><i class="fa-solid fa-user"></i><div><strong id="dashUsername">User</strong><span>Account</span></div></div>
+    <div class="stat">
+      <i class="fa-solid fa-wallet"></i>
+      <div><strong id="balance">৳0.00</strong><span>Available Balance</span></div>
+    </div>
+    <div class="stat">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <div><strong id="orderCount">0</strong><span>Account Orders</span></div>
+    </div>
+    <div class="stat">
+      <i class="fa-solid fa-money-bill"></i>
+      <div><strong id="usedBalance">৳0.00</strong><span>Used Balance</span></div>
+    </div>
+    <div class="stat">
+      <i class="fa-solid fa-user"></i>
+      <div><strong id="dashUsername">User</strong><span>Account</span></div>
+    </div>
   </div>
-  <div class="panel" style="margin-top:20px">
+
+  <div class="panel" style="margin-top:18px">
     <h2>Social Media Platforms</h2>
+    <p class="muted">আপনি যে প্ল্যাটফর্মের সার্ভিস নিতে চান সেটি নির্বাচন করুন।</p>
     <div class="platforms" id="dashboardPlatforms"></div>
     <button class="primary" onclick="page('neworder')">＋ New Order</button>
   </div>
@@ -136,15 +173,14 @@ header{padding:0 18px}.brand{font-size:21px}
 
 <section id="neworder" class="panel hidden">
   <h2><i class="fa-solid fa-cart-plus"></i> New Order</h2>
+
+  <p class="muted">প্রথমে প্ল্যাটফর্ম নির্বাচন করুন, তারপর সার্ভিস নির্বাচন করুন।</p>
   <div class="platforms" id="orderPlatforms"></div>
 
-  <label>Search Service</label>
-  <input id="serviceSearch" placeholder="Search services..." oninput="renderServices()">
+  <div class="notice" id="selectedPlatformText">সব প্ল্যাটফর্মের সার্ভিস দেখানো হচ্ছে।</div>
 
-  <label>Platform</label>
-  <select id="categorySelect" onchange="renderServices()">
-    <option value="All">All Platforms</option>
-  </select>
+  <label>Search Service</label>
+  <input id="serviceSearch" placeholder="সার্ভিসের নাম লিখে খুঁজুন..." oninput="renderServices()">
 
   <label>Service</label>
   <select id="serviceSelect" onchange="showDescription()">
@@ -155,76 +191,108 @@ header{padding:0 18px}.brand{font-size:21px}
   <div id="serviceQuality" class="description">সার্ভিস নির্বাচন করুন।</div>
 
   <label>Description</label>
-  <div id="serviceDescription" class="description">Select a service to see its description.</div>
+  <div id="serviceDescription" class="description">সার্ভিস নির্বাচন করলে বিস্তারিত দেখা যাবে।</div>
+
   <div id="quantityRules" class="notice">সার্ভিস নির্বাচন করুন।</div>
 
   <label>Link / URL</label>
-  <input id="targetLink" type="url" placeholder="Enter your profile or post URL">
+  <input id="targetLink" type="url" placeholder="আপনার Profile অথবা Post Link দিন">
 
   <label>Quantity</label>
-  <input id="quantity" type="number" min="1" step="1" placeholder="Enter quantity">
+  <input id="quantity" type="number" min="1" step="1" placeholder="পরিমাণ লিখুন">
 
   <div class="price-box">
     <label>Estimated Charge</label><br>
     <strong id="estimatedCharge">৳0.00</strong>
     <p class="muted" id="priceCalculation">পরিমাণ দিলে দাম অটোমেটিক হিসাব হবে।</p>
   </div>
-  <div class="notice"><strong>Minimum Order Amount: ৳20</strong><br>অর্ডারের মোট চার্জ কমপক্ষে ৳২০ হতে হবে। অর্ডার জমা হলে অনুগ্রহ করে ১০ মিনিট অপেক্ষা করুন।</div>
+
+  <div class="notice">
+    <strong>Minimum Order Amount: ৳20</strong><br>
+    অর্ডারের মোট চার্জ কমপক্ষে ৳২০ হতে হবে। অর্ডার জমা হলে অনুগ্রহ করে ১০ মিনিট অপেক্ষা করুন।
+  </div>
+
   <button class="primary" id="submitOrderBtn" onclick="submitOrder()">Submit Order</button>
   <div id="orderMsg"></div>
 </section>
 
 <section id="funds" class="panel hidden">
   <h2><i class="fa-solid fa-money-bill-transfer"></i> Add Funds</h2>
-  <div class="notice"><strong>Nagad Send Money</strong><br>Number: <strong>01737208277</strong><br>Minimum Amount: ৳50</div>
+
+  <div class="notice">
+    <strong>Nagad Send Money</strong><br>
+    Number: <strong>01737208277</strong><br>
+    Minimum Amount: ৳50
+  </div>
+
   <form id="paymentForm">
-    <label>Amount (৳)</label><input id="amount" type="number" min="50" required placeholder="Enter amount">
-    <label>Sender Nagad Number</label><input id="sender" type="tel" pattern="01[0-9]{9}" maxlength="11" required placeholder="01XXXXXXXXX">
-    <label>Transaction ID</label><input id="trx" required placeholder="Enter TrxID">
-    <button class="primary">Submit Payment Request</button>
+    <label>Amount (৳)</label>
+    <input id="amount" type="number" min="50" step="1" required placeholder="Enter amount">
+
+    <label>Sender Nagad Number</label>
+    <input id="sender" type="tel" pattern="01[0-9]{9}" maxlength="11" required placeholder="01XXXXXXXXX">
+
+    <label>Transaction ID</label>
+    <input id="trx" required placeholder="Enter TrxID">
+
+    <button class="primary" id="paymentBtn">Submit Payment Request</button>
   </form>
+
   <div id="paymentMsg"></div>
   <p class="muted">Admin যাচাই করার পর অনুমোদিত পেমেন্ট Wallet-এ যোগ হবে। PIN বা OTP দেবেন না।</p>
 </section>
 
 <section id="services" class="panel hidden">
   <h2><i class="fa-solid fa-store"></i> Services List</h2>
-  <input id="allServiceSearch" placeholder="Search services..." oninput="renderAllServices()">
+  <input id="allServiceSearch" placeholder="সার্ভিস খুঁজুন..." oninput="renderAllServices()">
   <div id="allServices">লোড হচ্ছে...</div>
 </section>
 
 <section id="orders" class="panel hidden">
   <h2>Orders History</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>ID</th><th>Quantity</th><th>Charge</th><th>Status</th></tr></thead>
-    <tbody id="orderRows"></tbody>
-  </table></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Quantity</th><th>Charge</th><th>Status</th></tr></thead>
+      <tbody id="orderRows"></tbody>
+    </table>
+  </div>
 </section>
 
 <section id="paymentHistory" class="panel hidden">
-  <h2>Payment Requests</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Amount</th><th>TrxID</th><th>Status</th></tr></thead>
-    <tbody id="paymentRows"></tbody>
-  </table></div>
+  <h2>Payment History</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Amount</th><th>TrxID</th><th>Status</th></tr></thead>
+      <tbody id="paymentRows"></tbody>
+    </table>
+  </div>
 </section>
 
-<section id="updates" class="panel hidden"><h2>Service Updates</h2><p class="muted">এখনো কোনো আপডেট প্রকাশ করা হয়নি।</p></section>
-<section id="support" class="panel hidden"><h2>24/7 Support</h2><p>সাহায্যের জন্য Telegram-এ যোগাযোগ করুন।</p><a href="https://t.me/dihan_24_7" target="_blank" rel="noopener"><button class="primary">Contact Support</button></a></section>
-<section id="api" class="panel hidden"><h2>API</h2><p class="muted">API access চালু করার জন্য Admin-এর সঙ্গে যোগাযোগ করুন।</p></section>
-<section id="affiliate" class="panel hidden"><h2>Affiliates</h2><p class="muted">Affiliate system-এর বিস্তারিত শিগগিরই প্রকাশ করা হবে।</p></section>
-<section id="refills" class="panel hidden"><h2>Refill List</h2><p class="muted">Refill system-এর তথ্য এখানে দেখানো হবে।</p></section>
-<section id="refunds" class="panel hidden"><h2>Refunds List</h2><p class="muted">Refund-এর তথ্য এখানে দেখানো হবে।</p></section>
-<section id="notifications" class="panel hidden"><h2>Notifications</h2><p class="muted">কোনো নতুন Notification নেই।</p></section>
-<section id="account" class="panel hidden"><h2>Account</h2><p id="accountEmail"></p><p id="accountUsername"></p><button class="primary" onclick="logout()">Logout</button></section>
+<section id="support" class="panel hidden">
+  <h2>24/7 Support</h2>
+  <p>সাহায্যের জন্য Telegram-এ যোগাযোগ করুন।</p>
+  <a href="https://t.me/dihan_24_7" target="_blank" rel="noopener">
+    <button class="primary">Contact Support</button>
+  </a>
+</section>
+
+<section id="account" class="panel hidden">
+  <h2>Account</h2>
+  <p id="accountEmail"></p>
+  <p id="accountUsername"></p>
+  <button class="primary" onclick="logout()">Logout</button>
+</section>
+
 </main>
 </div>
 
 <footer>© 2026 SM PANEL | Social Media Marketing</footer>
 
 <script>
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL="https://yehyvfceqeuszelnvibm.supabase.co";
 const SUPABASE_KEY="sb_publishable_HjkFt9r5gZzZpVtBCnc27w_vd4o0k95";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
@@ -233,97 +301,138 @@ let selectedPlatform="All";
 let selectedService=null;
 
 const $=id=>document.getElementById(id);
+
 const platforms=[
  ["Facebook","fa-brands fa-facebook"],
  ["Instagram","fa-brands fa-instagram"],
  ["TikTok","fa-brands fa-tiktok"],
  ["YouTube","fa-brands fa-youtube"],
  ["Telegram","fa-brands fa-telegram"],
- ["Spotify","fa-brands fa-spotify"],
  ["WhatsApp","fa-brands fa-whatsapp"],
- ["X","fa-brands fa-x-twitter"],
- ["Website","fa-solid fa-globe"],
- ["Twitch","fa-brands fa-twitch"],
- ["LinkedIn","fa-brands fa-linkedin"],
- ["Pinterest","fa-brands fa-pinterest"],
- ["Snapchat","fa-brands fa-snapchat"],
- ["Threads","fa-brands fa-threads"]
+ ["Website","fa-solid fa-globe"]
 ];
 
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
 }
+
 function msg(id,text){
  $(id).textContent=text;
  $(id).className="msg";
 }
-function toggleMenu(){ $("sidebar").classList.toggle("open"); }
+
+function toggleMenu(){
+ $("sidebar").classList.toggle("open");
+}
 
 function buildPlatforms(){
  ["dashboardPlatforms","orderPlatforms"].forEach(id=>{
   $(id).innerHTML=platforms.map(([name,icon])=>
-   `<button class="platform" data-platform="${safe(name)}" onclick="choosePlatform('${safe(name)}')"><i class="${icon}"></i><span>${safe(name)}</span></button>`
+   `<button type="button" class="platform" data-platform="${safe(name)}">
+    <i class="${icon}"></i><span>${safe(name)}</span>
+   </button>`
   ).join("");
+
+  $(id).querySelectorAll("[data-platform]").forEach(btn=>{
+   btn.addEventListener("click",()=>{
+    choosePlatform(btn.dataset.platform);
+   });
+  });
  });
 }
+
 function updatePlatformButtons(){
- document.querySelectorAll(".platform[data-platform]").forEach(b=>{
-  b.classList.toggle("selected",b.dataset.platform===selectedPlatform);
+ document.querySelectorAll(".platform[data-platform]").forEach(btn=>{
+  btn.classList.toggle("selected",btn.dataset.platform===selectedPlatform);
  });
 }
+
 function page(id,button){
  document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
  $(id).classList.remove("hidden");
+
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
+
  $("sidebar").classList.remove("open");
+
  if(id==="orders")loadOrders();
  if(id==="services")renderAllServices();
  if(id==="paymentHistory")loadPayments();
- if(id==="neworder"){renderServices();updatePlatformButtons();}
+
+ if(id==="neworder"){
+  renderServices();
+  updatePlatformButtons();
+ }
 }
+
 function choosePlatform(name){
  selectedPlatform=name;
  page("neworder");
- const category=$("categorySelect");
- if(category)category.value="All";
+
+ $("serviceSearch").value="";
+ $("selectedPlatformText").textContent=name+" প্ল্যাটফর্মের Active সার্ভিস দেখানো হচ্ছে।";
+
  renderServices();
  updatePlatformButtons();
 }
 
 async function loadProfile(){
  const {data,error}=await db.from("profiles")
-  .select("username,real_name").eq("id",currentUser.id).maybeSingle();
+  .select("username,real_name")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
  if(error)console.error(error);
  return data;
 }
 
 async function loadDashboard(){
  if(!currentUser)return;
+
  const profile=await loadProfile();
+
  $("welcomeName").textContent=profile?.real_name||profile?.username||currentUser.email;
  $("dashUsername").textContent=profile?.username||"User";
  $("accountEmail").textContent="Email: "+currentUser.email;
  $("accountUsername").textContent="Username: "+(profile?.username||"");
 
  const {data:wallet,error:walletError}=await db.from("wallets")
-  .select("balance").eq("user_id",currentUser.id).maybeSingle();
+  .select("balance")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
+
  if(walletError)console.error(walletError);
+
  const balance=Number(wallet?.balance||0);
+
  $("balance").textContent="৳"+balance.toFixed(2);
  $("menuBalance").textContent="৳"+balance.toFixed(2);
 
  const {data:orders,error:orderError}=await db.from("orders")
-  .select("id,quantity,charge,status").eq("user_id",currentUser.id);
+  .select("id,quantity,charge,status")
+  .eq("user_id",currentUser.id);
+
  if(orderError)console.error(orderError);
+
  $("orderCount").textContent=orders?.length||0;
- const used=(orders||[]).reduce((sum,o)=>sum+Number(o.charge||0),0);
+
+ const used=(orders||[]).reduce((sum,o)=>{
+  if(o.status!=="cancelled")return sum+Number(o.charge||0);
+  return sum;
+ },0);
+
  $("usedBalance").textContent="৳"+used.toFixed(2);
+
  await loadServices();
  await loadPayments();
 }
 
 async function loadServices(){
+ $("allServices").textContent="সার্ভিস লোড হচ্ছে...";
+
  const {data,error}=await db.from("services")
   .select("id,platform,service_name,description,price,price_per_1000,quality,min_quantity,max_quantity,status,active")
   .eq("status","active")
@@ -337,6 +446,7 @@ async function loadServices(){
  }else{
   services=data||[];
  }
+
  renderServices();
  renderAllServices();
 }
@@ -346,56 +456,61 @@ function servicePrice(s){
 }
 
 function renderServices(){
- const search=($("serviceSearch")?.value||"").toLowerCase();
- const category=$("categorySelect");
- if(!category)return;
+ const search=($("serviceSearch")?.value||"").trim().toLowerCase();
 
- const names=[...new Set(services.map(s=>s.platform).filter(Boolean))];
- const old=category.value;
- category.innerHTML='<option value="All">All Platforms</option>'+
-  names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
- category.value=names.includes(old)?old:"All";
-
- const cat=category.value;
  const filtered=services.filter(s=>
-  (selectedPlatform==="All"||String(s.platform).toLowerCase()===selectedPlatform.toLowerCase()) &&
-  (cat==="All"||s.platform===cat) &&
-  (String(s.service_name).toLowerCase().includes(search)||
-   String(s.platform).toLowerCase().includes(search))
+  (selectedPlatform==="All"||
+   String(s.platform).toLowerCase()===selectedPlatform.toLowerCase())&&
+  (
+   String(s.service_name).toLowerCase().includes(search)||
+   String(s.platform).toLowerCase().includes(search)
+  )
  );
 
- $("serviceSelect").innerHTML='<option value="">Select a service</option>'+
+ $("serviceSelect").innerHTML=
+  '<option value="">Select a service</option>'+
   filtered.map(s=>
    `<option value="${safe(s.id)}">${safe(s.service_name)} — ৳${servicePrice(s).toFixed(2)}/1000</option>`
   ).join("");
 
  selectedService=null;
+
  $("serviceQuality").textContent="সার্ভিস নির্বাচন করুন।";
- $("serviceDescription").textContent="Select a service to see its description.";
+ $("serviceDescription").textContent="সার্ভিস নির্বাচন করলে বিস্তারিত দেখা যাবে।";
  $("quantityRules").textContent="সার্ভিস নির্বাচন করুন।";
  $("quantity").value="";
  $("estimatedCharge").textContent="৳0.00";
  $("priceCalculation").textContent="পরিমাণ দিলে দাম অটোমেটিক হিসাব হবে।";
+
+ if(!filtered.length){
+  $("serviceSelect").innerHTML+='<option value="" disabled>কোনো Active Service পাওয়া যায়নি</option>';
+ }
 }
 
 function showDescription(){
  const id=$("serviceSelect").value;
+
  selectedService=services.find(s=>String(s.id)===String(id));
+
  if(!selectedService){
   $("serviceQuality").textContent="সার্ভিস নির্বাচন করুন।";
-  $("serviceDescription").textContent="Select a service to see its description.";
+  $("serviceDescription").textContent="সার্ভিস নির্বাচন করলে বিস্তারিত দেখা যাবে।";
   $("quantityRules").textContent="সার্ভিস নির্বাচন করুন।";
   $("estimatedCharge").textContent="৳0.00";
   return;
  }
+
  $("serviceQuality").textContent=selectedService.quality||"Not specified";
  $("serviceDescription").textContent=selectedService.description||"No description available.";
+
  $("quantity").min=Number(selectedService.min_quantity||1);
  $("quantity").max=Number(selectedService.max_quantity||10000);
+
  $("quantityRules").textContent=
   "Minimum: "+selectedService.min_quantity+
   " | Maximum: "+selectedService.max_quantity+
   " | প্রতি ১০০০-এর দাম: ৳"+servicePrice(selectedService).toFixed(2);
+
  $("quantity").value="";
  $("estimatedCharge").textContent="৳0.00";
  $("priceCalculation").textContent="পরিমাণ দিলে দাম অটোমেটিক হিসাব হবে।";
@@ -406,6 +521,7 @@ function calculateCharge(){
   $("estimatedCharge").textContent="৳0.00";
   return null;
  }
+
  const quantity=Number($("quantity").value||0);
  const price=servicePrice(selectedService);
  const minimum=Number(selectedService.min_quantity||1);
@@ -413,24 +529,31 @@ function calculateCharge(){
 
  if(!Number.isInteger(quantity)||quantity<=0){
   $("estimatedCharge").textContent="৳0.00";
-  $("priceCalculation").textContent="সঠিক পরিমাণ লিখুন।";
+  $("priceCalculation").textContent="সঠিক Quantity লিখুন।";
   return null;
  }
+
  const total=Math.round((quantity*price/1000)*100)/100;
+
  $("estimatedCharge").textContent="৳"+total.toFixed(2);
 
  if(quantity<minimum||quantity>maximum){
-  $("priceCalculation").textContent="পরিমাণটি গ্রহণযোগ্য নয়। Minimum "+minimum+" এবং Maximum "+maximum+"।";
+  $("priceCalculation").textContent=
+   "পরিমাণ গ্রহণযোগ্য নয়। Minimum "+minimum+" এবং Maximum "+maximum+"।";
   return null;
  }
+
  if(total<20){
   $("priceCalculation").textContent="Minimum Order Amount ৳20। পরিমাণ বাড়ান।";
   return total;
  }
+
  $("priceCalculation").textContent=
   quantity+" × ৳"+price.toFixed(2)+" ÷ 1000 = ৳"+total.toFixed(2);
+
  return total;
 }
+
 $("quantity").addEventListener("input",calculateCharge);
 
 async function submitOrder(){
@@ -438,30 +561,41 @@ async function submitOrder(){
   msg("orderMsg","প্রথমে Login করুন।");
   return;
  }
+
  const serviceId=$("serviceSelect").value;
  const targetLink=$("targetLink").value.trim();
  const quantity=Number($("quantity").value);
  const total=calculateCharge();
 
  if(!serviceId||!selectedService){
-  msg("orderMsg","একটি সার্ভিস নির্বাচন করুন।");return;
+  msg("orderMsg","একটি সার্ভিস নির্বাচন করুন।");
+  return;
  }
+
  if(!targetLink){
-  msg("orderMsg","আপনার Profile বা Post Link দিন।");return;
+  msg("orderMsg","আপনার Profile অথবা Post Link দিন।");
+  return;
  }
+
  if(!Number.isInteger(quantity)||quantity<=0){
-  msg("orderMsg","সঠিক Quantity দিন।");return;
+  msg("orderMsg","সঠিক Quantity দিন।");
+  return;
  }
+
  if(quantity<Number(selectedService.min_quantity)||quantity>Number(selectedService.max_quantity)){
-  msg("orderMsg","সার্ভিসের Minimum ও Maximum Quantity মেনে চলুন।");return;
+  msg("orderMsg","সার্ভিসের Minimum ও Maximum Quantity মেনে চলুন।");
+  return;
  }
+
  if(total===null||total<20){
-  msg("orderMsg","Minimum Order Amount ৳20।");return;
+  msg("orderMsg","Minimum Order Amount ৳20 হতে হবে।");
+  return;
  }
 
  const btn=$("submitOrderBtn");
  btn.disabled=true;
  btn.textContent="Submitting...";
+
  msg("orderMsg","অর্ডার জমা হচ্ছে...");
 
  try{
@@ -470,18 +604,22 @@ async function submitOrder(){
    p_target_link:targetLink,
    p_quantity:quantity
   });
+
   if(error)throw error;
 
-  msg("orderMsg","অর্ডার সফলভাবে জমা হয়েছে! Please wait 10 minutes. আপনার অর্ডারের অবস্থা Orders History-তে দেখতে পারবেন।");
+  msg("orderMsg","অর্ডার সফলভাবে জমা হয়েছে! অনুগ্রহ করে ১০ মিনিট অপেক্ষা করুন। অর্ডারের অবস্থা Orders History-তে দেখতে পারবেন।");
+
   $("targetLink").value="";
   $("quantity").value="";
   $("estimatedCharge").textContent="৳0.00";
   $("priceCalculation").textContent="পরিমাণ দিলে দাম অটোমেটিক হিসাব হবে।";
+
   await loadDashboard();
   await loadOrders();
+
  }catch(error){
   console.error(error);
-  msg("orderMsg","অর্ডার জমা হয়নি: "+(error.message||"অনুগ্রহ করে আবার চেষ্টা করুন।"));
+  msg("orderMsg","অর্ডার জমা হয়নি: "+(error.message||"আবার চেষ্টা করুন।"));
  }finally{
   btn.disabled=false;
   btn.textContent="Submit Order";
@@ -489,91 +627,162 @@ async function submitOrder(){
 }
 
 function renderAllServices(){
- const q=($("allServiceSearch")?.value||"").toLowerCase();
+ const q=($("allServiceSearch")?.value||"").trim().toLowerCase();
+
  const list=services.filter(s=>
-  (String(s.service_name)+" "+String(s.platform)+" "+String(s.quality||"")).toLowerCase().includes(q)
+  (
+   String(s.service_name)+" "+
+   String(s.platform)+" "+
+   String(s.quality||"")
+  ).toLowerCase().includes(q)
  );
+
  $("allServices").innerHTML=list.length?list.map(s=>`
-  <div class="service-item" onclick="selectService('${safe(s.id)}')">
+  <div class="service-item" data-service-id="${safe(s.id)}">
    <strong>${safe(s.platform)} - ${safe(s.service_name)}</strong><br>
    <span>Quality: ${safe(s.quality||"Not specified")}</span><br>
    <span>৳${servicePrice(s).toFixed(2)} / 1000</span><br>
    <small>Minimum: ${safe(s.min_quantity)} | Maximum: ${safe(s.max_quantity)}</small>
   </div>
  `).join(""):"কোনো Active Service পাওয়া যায়নি।";
+
+ $("allServices").querySelectorAll("[data-service-id]").forEach(item=>{
+  item.addEventListener("click",()=>{
+   selectService(item.dataset.serviceId);
+  });
+ });
 }
 
 function selectService(id){
  const service=services.find(s=>String(s.id)===String(id));
  if(!service)return;
+
  selectedPlatform=service.platform||"All";
+
  page("neworder");
- $("categorySelect").value="All";
+
+ $("serviceSearch").value="";
+ $("selectedPlatformText").textContent=selectedPlatform+" প্ল্যাটফর্মের Active সার্ভিস দেখানো হচ্ছে।";
+
  renderServices();
- $("serviceSelect").value=id;
+ $("serviceSelect").value=String(id);
  showDescription();
  updatePlatformButtons();
 }
 
 async function loadPayments(){
  if(!currentUser)return;
+
  const {data,error}=await db.from("payment_requests")
   .select("amount,transaction_id,status")
   .eq("user_id",currentUser.id)
   .order("id",{ascending:false});
+
  if(error){
   $("paymentRows").innerHTML="<tr><td colspan='3'>লোড করা যায়নি</td></tr>";
-  console.error(error);return;
+  console.error(error);
+  return;
  }
+
  $("paymentRows").innerHTML=(data||[]).map(p=>`
-  <tr><td>৳${Number(p.amount).toFixed(2)}</td><td>${safe(p.transaction_id)}</td><td>${safe(p.status)}</td></tr>
+  <tr>
+   <td>৳${Number(p.amount).toFixed(2)}</td>
+   <td>${safe(p.transaction_id)}</td>
+   <td>${safe(p.status)}</td>
+  </tr>
  `).join("")||"<tr><td colspan='3'>কোনো Payment Request নেই।</td></tr>";
 }
 
 async function loadOrders(){
  if(!currentUser)return;
+
  const {data,error}=await db.from("orders")
   .select("id,quantity,charge,status")
   .eq("user_id",currentUser.id)
   .order("id",{ascending:false});
+
  if(error){
   $("orderRows").innerHTML="<tr><td colspan='4'>লোড করা যায়নি</td></tr>";
-  console.error(error);return;
+  console.error(error);
+  return;
  }
+
  $("orderRows").innerHTML=(data||[]).map(o=>`
-  <tr><td>${safe(o.id)}</td><td>${safe(o.quantity)}</td><td>৳${Number(o.charge).toFixed(2)}</td><td>${safe(o.status)}</td></tr>
+  <tr>
+   <td>${safe(o.id)}</td>
+   <td>${safe(o.quantity)}</td>
+   <td>৳${Number(o.charge).toFixed(2)}</td>
+   <td>${safe(o.status)}</td>
+  </tr>
  `).join("")||"<tr><td colspan='4'>কোনো Order নেই।</td></tr>";
 }
 
+/* REGISTRATION */
 $("signupForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
+ const btn=$("signupBtn");
+ btn.disabled=true;
+
  msg("signupMsg","Account তৈরি হচ্ছে...");
+
  const username=$("username").value.trim();
+ const realname=$("realname").value.trim();
+
  if(!/^[a-zA-Z0-9_]{3,30}$/.test(username)){
-  msg("signupMsg","Username-এ ইংরেজি অক্ষর, সংখ্যা ও _ ব্যবহার করুন।");return;
+  msg("signupMsg","Username-এ ইংরেজি অক্ষর, সংখ্যা ও _ ব্যবহার করুন।");
+  btn.disabled=false;
+  return;
  }
- const {data,error}=await db.auth.signUp({
-  email:$("email").value.trim(),
-  password:$("password").value,
-  options:{data:{username,real_name:$("realname").value.trim()}}
- });
- if(error){msg("signupMsg",error.message);return;}
- if(data.session){
-  currentUser=data.user;openDashboard();
- }else{
-  msg("signupMsg","Account তৈরি হয়েছে। Email verification চালু থাকলে Email যাচাই করে Login করুন।");
+
+ try{
+  const {data,error}=await db.auth.signUp({
+   email:$("email").value.trim(),
+   password:$("password").value,
+   options:{data:{username,real_name:realname}}
+  });
+
+  if(error)throw error;
+
+  if(data.session){
+   currentUser=data.user;
+   openDashboard();
+  }else{
+   msg("signupMsg","Account তৈরি হয়েছে। Email verification চালু থাকলে Email যাচাই করে Login করুন।");
+  }
+
+ }catch(error){
+  msg("signupMsg",error.message||"Registration ব্যর্থ হয়েছে।");
+ }finally{
+  btn.disabled=false;
  }
 });
 
+/* LOGIN */
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
+ const btn=$("loginBtn");
+ btn.disabled=true;
+
  msg("loginMsg","Login হচ্ছে...");
- const {data,error}=await db.auth.signInWithPassword({
-  email:$("loginEmail").value.trim(),
-  password:$("loginPassword").value
- });
- if(error){msg("loginMsg",error.message);return;}
- currentUser=data.user;openDashboard();
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$("loginEmail").value.trim(),
+   password:$("loginPassword").value
+  });
+
+  if(error)throw error;
+
+  currentUser=data.user;
+  openDashboard();
+
+ }catch(error){
+  msg("loginMsg",error.message||"Login ব্যর্থ হয়েছে।");
+ }finally{
+  btn.disabled=false;
+ }
 });
 
 function openDashboard(){
@@ -583,42 +792,87 @@ function openDashboard(){
  loadDashboard();
 }
 
+/* ADD FUNDS */
 $("paymentForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!currentUser)return;
+
+ if(!currentUser){
+  msg("paymentMsg","প্রথমে Login করুন।");
+  return;
+ }
+
+ const btn=$("paymentBtn");
+ btn.disabled=true;
+
  const amount=Number($("amount").value);
  const sender=$("sender").value.trim();
  const trx=$("trx").value.trim();
- if(amount<50){msg("paymentMsg","Minimum Add Funds ৳50");return;}
- if(!/^01[0-9]{9}$/.test(sender)){msg("paymentMsg","সঠিক ১১ সংখ্যার নম্বর দিন।");return;}
+
+ if(amount<50){
+  msg("paymentMsg","Minimum Add Funds ৳50");
+  btn.disabled=false;
+  return;
+ }
+
+ if(!/^01[0-9]{9}$/.test(sender)){
+  msg("paymentMsg","সঠিক ১১ সংখ্যার নম্বর দিন।");
+  btn.disabled=false;
+  return;
+ }
+
+ if(!trx){
+  msg("paymentMsg","Transaction ID দিন।");
+  btn.disabled=false;
+  return;
+ }
+
  msg("paymentMsg","Request জমা হচ্ছে...");
- const {error}=await db.from("payment_requests").insert({
-  user_id:currentUser.id,
-  amount,
-  sender_number:sender,
-  transaction_id:trx,
-  status:"pending"
- });
- if(error){msg("paymentMsg",error.message);return;}
- msg("paymentMsg","Payment Request জমা হয়েছে। Admin যাচাই করবেন।");
- $("paymentForm").reset();
- await loadPayments();
+
+ try{
+  const {error}=await db.from("payment_requests").insert({
+   user_id:currentUser.id,
+   amount,
+   sender_number:sender,
+   transaction_id:trx,
+   status:"pending"
+  });
+
+  if(error)throw error;
+
+  msg("paymentMsg","Payment Request জমা হয়েছে। Admin যাচাই করবেন।");
+  $("paymentForm").reset();
+  await loadPayments();
+
+ }catch(error){
+  msg("paymentMsg",error.message||"Payment Request জমা হয়নি।");
+ }finally{
+  btn.disabled=false;
+ }
 });
 
+/* LOGOUT */
 async function logout(){
  await db.auth.signOut();
  currentUser=null;
+
  $("sidebar").classList.add("hidden");
  $("authPage").classList.remove("hidden");
+
  document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
  $("authPage").classList.remove("hidden");
 }
 
+/* INITIALIZATION */
 async function init(){
  buildPlatforms();
- const {data:{session}}=await db.auth.getSession();
+
+ const {data:{session},error}=await db.auth.getSession();
+
+ if(error)console.error(error);
+
  if(session?.user){
-  currentUser=session.user;openDashboard();
+  currentUser=session.user;
+  openDashboard();
  }else{
   $("sidebar").classList.add("hidden");
  }
@@ -631,7 +885,8 @@ db.auth.onAuthStateChange((event,session)=>{
   $("authPage").classList.remove("hidden");
  }
 });
+
 init();
 </script>
 </body>
-</html>
+        </html>
